@@ -1,0 +1,14 @@
+{
+  "agent.py": "Versioniertes Profil laden und seinen Einstieg unter der Agentenkennung bei LiveKit registrieren.",
+  "voice_runtime/__init__.py": "Die importierbaren Module dieser Sprachlaufzeit zusammenfassen.",
+  "voice_runtime/factory.py": "Fachprompt, Gesprächssteuerung und freigegebene Werkzeuge zu einem LiveKit-Agenten für den aktuellen Anruf verbinden.",
+  "voice_runtime/models.py": "Die Kaskade aus Spracherkennung, Textmodell, Sprachsynthese und Sprachaktivitätserkennung mit der gewählten Stimme erstellen.",
+  "voice_runtime/language.py": "Gesprächssprache, Anrede, Begrüßung und Bestätigungssatz pro Sprachvariante bereitstellen.",
+  "voice_runtime/prompts.py": "Identität, Fachmethode, Produkt, Ziel, Sprache und Aktionsregeln in den wirksamen Gesprächsprompt einsetzen.",
+  "voice_runtime/knowledge.py": "Freigegebene Wissensquellen samt Dateinamen aus dem Profil in das Gespräch einbringen.",
+  "voice_runtime/lookup.py": "Optional dieselbe lokale Quellensuche wie das Codex-Fachprofil für die registrierte LiveKit-Funktion lookup_knowledge verwenden.",
+  "voice_runtime/state.py": "Für jede Sitzung einen eigenen Zustand und bei Bedarf das gewählte Hormonprofil initialisieren.",
+  "voice_runtime/tools.py": "Angefragte Sprachwerkzeuge prüfen und die erlaubten Aktionen an diesen Anruf binden.",
+  "voice_runtime/callback.py": "Optional einen bestätigten Rückruf für den serverseitig zugeordneten Mandanten und Lead an n8n übertragen.",
+  "voice_runtime/lifecycle.py": "Beim Anruf Sitzung und Agent erzeugen, mit dem LiveKit-Raum verbinden und die konfigurierte Begrüßung auslösen."
+}

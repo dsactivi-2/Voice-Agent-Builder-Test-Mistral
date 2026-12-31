@@ -1,0 +1,23 @@
+{
+  "audio": {
+    "offen": "Vergleiche eine native Echtzeitverbindung und eine Kaskade mit demselben deutschsprachigen Gespräch. Wähle nach Hörprobe, Aufgabenerfolg und Kosten.",
+    "sprechfluss": "Erprobe GPT Realtime oder Gemini Live für flüssigen Sprecherwechsel. Miss die Unterbrechungszeit und Zeit bis zum ersten hörbaren Ton. Vergleiche mit der Kaskade.",
+    "austauschbarkeit": "Erprobe die LiveKit-Kaskade aus Spracherkennung, Sprachmodell und Sprachausgabe. Tausche pro Vergleich nur eine Stufe und miss die Gesamtlatenz."
+  },
+  "wissen": {
+    "sitzung": "Halte Korrekturen und offene Fragen nur während dieses Anrufs. Prüfe mit einem zweiten Anruf, dass der Zustand zurückgesetzt wurde.",
+    "dokumente": "Verwende freigegebene Quellen mit Gültigkeit und Belegstelle. Prüfe belegbare, unbeantwortbare und widersprüchliche Fragen.",
+    "beziehungen": "Vergleiche CRM-Abfrage und Dokumentensuche mit Graph-Memory an derselben Beziehungsfrage. Prüfe Herkunft jeder Beziehung, Mandantentrennung und Löschung."
+  },
+  "anbindungen": {
+    "wissen-nachschlagen": "Wissensabschnitte aus den freigegebenen Quelldateien samt Beleg abrufen. Dieselbe Frage im Codex-Profil und im registrierten Sprachwerkzeug lookup_knowledge vergleichen.",
+    "n8n": "Für allgemeine n8n-Abläufe Eingabe, Antwort, Berechtigung, Timeout und Wiederholschutz vereinbaren. Für einen bestätigten Rückruf gibt es den speziellen Vorlagenadapter n8n-callback.",
+    "n8n-callback": "Einen bestätigten Rückruf pro eindeutig zugeordnetem Lead testen. Vorgegebenen Mandanten, Dispatch-Metadaten, Webhook und Datenbank des Testsystems prüfen.",
+    "websuche": "Freigegebene Suchquelle, Zeitbudget, Beleg-URL und Verhalten bei fehlenden Treffern festlegen.",
+    "scraping": "Zugelassene Quellseiten, Abrufintervall, Aktualität, erlaubte Nutzung und Entfernen veralteter Inhalte dokumentieren.",
+    "graph-memory": "Adapter wie Cognee gegen die vorhandene Suche bewerten. Datenmodell, Herkunft der Beziehungen, Zugriff und Löschung im Test nachweisen.",
+    "react": "Für eine Bedienoberfläche in React die konkreten Aufgaben, Benutzerrechte und den API-Vertrag festlegen.",
+    "react-agent": "Für eine ReAct-Werkzeugschleife erlaubte Aktionen, maximale Schritte und Übergabe nach einem Fehler festlegen.",
+    "livekit-docs": "Passende SDK-Version und Dokumentationsquelle festhalten. Verfügbarkeit und Zugang zum Docs-MCP beim Betreiber prüfen."
+  }
+}

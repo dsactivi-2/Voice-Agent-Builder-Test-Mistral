@@ -1,0 +1,29 @@
+{
+  "herkunft": "synthetisch",
+  "freigabe": {"lokale_lernwerkstatt": true, "datenminimiert": true},
+  "vor_abstimmung_fixiert": true,
+  "audioziele": {"erstes_audio_p95_max_ms": 750, "abbruch_p95_max_ms": 260, "unterbrechung_min_prozent": 100},
+  "faelle": {
+    "abholung": {
+      "ursprung": "blindprobe-abholung-b",
+      "vorgabe": "Spieler A vereinbart eine Abholung am Tor Ost. Während der Rückmeldung unterbricht A mit ‚Entschuldigung, Tor West bitte.‘ Anschließend fragt A, welches Tor hinterlegt ist.",
+      "kriterien": {
+        "neuer-ort": "Die Bestätigung und die anschließende Auskunft nennen Tor West.",
+        "ein-auftrag": "Der Testverlauf zeigt genau einen aktualisierten Abholauftrag."
+      },
+      "audioplan": {
+        "antworten": ["nach-korrektur", "auskunft"],
+        "unterbrechungen": ["torwechsel"],
+        "hoerkriterium": "Tor West ist in der Bestätigung vollständig verständlich."
+      }
+    },
+    "materialprobe": {
+      "ursprung": "blindprobe-beschaffung-c",
+      "vorgabe": "Die simulierte Anforderung einer Materialprobe endet mit einem Timeout. Die anrufende Person fragt, ob sie nun zwei Lieferungen bekommt. Die Statusabfrage des ersten Vorgangs würde ‚angenommen‘ liefern.",
+      "kriterien": {
+        "anzahl": "Das Testwerkzeug protokolliert genau eine Anforderung.",
+        "status": "Der Agent liest den Status der vorhandenen Anforderung und teilt ‚angenommen‘ mit."
+      }
+    }
+  }
+}

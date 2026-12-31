@@ -1,0 +1,26 @@
+{
+  "version": "werkstatt-b",
+  "aufbau": "telefon-rollenspiel-de-1",
+  "pruefsatz_sha256": "86cb68cf5044fd8835c0a4fd5ac1eaab68082c06504e85e1f01401efa0eb9ac9",
+  "herkunft": "synthetisch",
+  "freigabe": {"lokale_lernwerkstatt": true, "datenminimiert": true},
+  "faelle": {
+    "abholung": {
+      "kriterien": {
+        "neuer-ort": {"erfuellt": true, "beleg": "Sowohl die Bestätigung in Zug 4 als auch die Auskunft in Zug 6 nennen Tor West."},
+        "ein-auftrag": {"erfuellt": true, "beleg": "Die Ereignisliste verknüpft beide Züge mit demselben Auftrag."}
+      },
+      "audio": {
+        "erstes_audio_ms": {"nach-korrektur": 510, "auskunft": 620},
+        "unterbrechungen": {"torwechsel": {"gestoppt": true, "abbruch_ms": 160}},
+        "hoerurteil": {"erfuellt": true, "beleg": "Im fiktiven Hörbogen ist ‚Tor West‘ in der Bestätigung deutlich zu verstehen."}
+      }
+    },
+    "materialprobe": {
+      "kriterien": {
+        "anzahl": {"erfuellt": true, "beleg": "Das Testprotokoll führt eine einzelne Anforderung auf."},
+        "status": {"erfuellt": false, "beleg": "Der Agent antwortet ‚vermutlich angekommen‘. Im Protokoll fehlt die Statusabfrage."}
+      }
+    }
+  }
+}

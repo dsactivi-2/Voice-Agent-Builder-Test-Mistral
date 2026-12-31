@@ -1,0 +1,63 @@
+{
+  "herkunft": "synthetisch",
+  "waehrung": "EUR",
+  "erfolgskriterium": "Der gewünschte Rückruf ist einmal für den vereinbarten Zeitraum vorgemerkt und im Gespräch bestätigt.",
+  "tarife": {
+    "leitung": {
+      "stufe": "telefonie", "einheit": "Minute", "preis": "0.025", "pro": 1,
+      "waehrung": "EUR", "stand": "2025-02-10", "quelle": "Erfundene Tarifkarte A, Zeile 1"
+    },
+    "audio-ein": {
+      "stufe": "realtime", "einheit": "Audio-Token", "preis": 18, "pro": 1000000,
+      "waehrung": "EUR", "stand": "2025-02-10", "quelle": "Erfundene Tarifkarte B, Zeile 1"
+    },
+    "audio-aus": {
+      "stufe": "realtime", "einheit": "Audio-Token", "preis": 64, "pro": 1000000,
+      "waehrung": "EUR", "stand": "2025-02-10", "quelle": "Erfundene Tarifkarte B, Zeile 2"
+    },
+    "transkription": {
+      "stufe": "stt", "einheit": "Audiominute", "preis": "0.008", "pro": 1,
+      "waehrung": "EUR", "stand": "2025-02-10", "quelle": "Erfundene Tarifkarte C, Zeile 1"
+    },
+    "text-ein": {
+      "stufe": "llm", "einheit": "Text-Token", "preis": 2, "pro": 1000000,
+      "waehrung": "EUR", "stand": "2025-02-10", "quelle": "Erfundene Tarifkarte C, Zeile 2"
+    },
+    "text-aus": {
+      "stufe": "llm", "einheit": "Text-Token", "preis": 6, "pro": 1000000,
+      "waehrung": "EUR", "stand": "2025-02-10", "quelle": "Erfundene Tarifkarte C, Zeile 3"
+    },
+    "sprachausgabe": {
+      "stufe": "tts", "einheit": "Zeichen", "preis": "0.015", "pro": 1000,
+      "waehrung": "EUR", "stand": "2025-02-10", "quelle": "Erfundene Tarifkarte C, Zeile 4"
+    }
+  },
+  "varianten": {
+    "realtime": {
+      "kohorte": "rueckruf-de-v1",
+      "stand": "2025-02-11",
+      "quelle": "Erfundener Testlauf R mit vier deutschen Telefonfällen",
+      "versuche": 4,
+      "erfolge": 4,
+      "verbrauch": {
+        "leitung": {"menge": 8, "einheit": "Minute"},
+        "audio-ein": {"menge": 4000, "einheit": "Audio-Token"},
+        "audio-aus": {"menge": 1500, "einheit": "Audio-Token"}
+      }
+    },
+    "kaskade": {
+      "kohorte": "rueckruf-de-v1",
+      "stand": "2025-02-11",
+      "quelle": "Erfundener Testlauf K mit denselben vier deutschen Telefonfällen",
+      "versuche": 4,
+      "erfolge": 2,
+      "verbrauch": {
+        "leitung": {"menge": 10, "einheit": "Minute"},
+        "transkription": {"menge": 6, "einheit": "Audiominute"},
+        "text-ein": {"menge": 6000, "einheit": "Text-Token"},
+        "text-aus": {"menge": 2000, "einheit": "Text-Token"},
+        "sprachausgabe": {"menge": 1600, "einheit": "Zeichen"}
+      }
+    }
+  }
+}

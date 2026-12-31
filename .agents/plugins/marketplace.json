@@ -1,0 +1,20 @@
+{
+  "name": "ds-voice-builder-local",
+  "interface": {
+    "displayName": "Codex Voice Agent Builder"
+  },
+  "plugins": [
+    {
+      "name": "ds-agent-builder",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "category": "Developer Tools",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    }
+  ]
+}

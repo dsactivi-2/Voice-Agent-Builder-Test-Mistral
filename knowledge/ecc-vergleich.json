@@ -1,0 +1,71 @@
+{
+  "repository": "https://github.com/dsactivi-2/ECC",
+  "commit": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
+  "release": "2.2.3",
+  "tarball": "https://registry.npmjs.org/ecc-universal/-/ecc-universal-2.2.3.tgz",
+  "integrity": "sha512-2xDcL0lCJ9O7GTGm5fNqEZuuWsJOkvIi68/QWTho3DbKFta02EoycXFQh7TCrp4M4YFur0vKQOlOon4jgmJ55A==",
+  "manifest_version": {
+    "release": "2.2.3",
+    "main": "2.2.3"
+  },
+  "oberflaechen": {
+    ".agents/plugins/marketplace.json": "identisch",
+    ".codex-plugin/README.md": "geaendert",
+    ".codex-plugin/plugin.json": "identisch",
+    ".mcp.json": "geaendert",
+    "LICENSE": "identisch",
+    "assets/ecc-icon.svg": "identisch",
+    "assets/hero.png": "identisch",
+    "hooks/codex-hooks.json": "geaendert",
+    "scripts/hooks/plugin-hook-bootstrap.js": "geaendert",
+    "scripts/hooks/session-start-bootstrap.js": "identisch"
+  },
+  "katalog": {
+    "release": 293,
+    "main": 329,
+    "nur_main": 37,
+    "nur_release": 1,
+    "geaendert": 59,
+    "identisch": 233
+  },
+  "quellen": {
+    "werkzeugvertrag": {
+      "skills/agent-harness-construction/SKILL.md": {
+        "release_sha256": "e7fb390a6663b46ea5d3c2876753a5ce32ba3bad1889686b21a42894caa1742d",
+        "main_sha256": "6d79c5a080cc6ed4cc11782da08a875e208da3b13eb43d9e7574bf4879ce5541"
+      }
+    },
+    "modul-regression": {
+      "skills/module-regression/SKILL.md": {
+        "release_sha256": null,
+        "main_sha256": "5c3db104f8e4aec868d010fa9354ec64b4c138557a59d13d7355fc9eacdcc846"
+      },
+      "skills/module-regression/templates/REGRESSION.example.md": {
+        "release_sha256": null,
+        "main_sha256": "5a12a499eae38389ca4c12dbdb2789e9ac7ad894c3d3723b2c3580d3b2ae8284"
+      },
+      "skills/change-impact/SKILL.md": {
+        "release_sha256": null,
+        "main_sha256": "b8d8a11417af8b84e93983a8eb682e3b9a16d04f926778eb635c96e90019bf18"
+      }
+    },
+    "mcp-pruefung": {
+      "skills/mcp-dependency-review/SKILL.md": {
+        "release_sha256": null,
+        "main_sha256": "766536baa981710a85c8f761675f6a57f58600fff42b23ccf6171606180f4c12"
+      }
+    },
+    "sprachkosten": {
+      "skills/cost-aware-llm-pipeline/SKILL.md": {
+        "release_sha256": "2d6c19c2d21a473db8720c4f723f17d265eeec48f84614f0169be2df2fbe28ff",
+        "main_sha256": "2d6c19c2d21a473db8720c4f723f17d265eeec48f84614f0169be2df2fbe28ff"
+      }
+    },
+    "profil-selbsttest": {
+      "skills/skill-host-compat/SKILL.md": {
+        "release_sha256": null,
+        "main_sha256": "246242187c2da04369c23d782ba0970bcb9b9fb74acb421161649e4c572d4b54"
+      }
+    }
+  }
+}

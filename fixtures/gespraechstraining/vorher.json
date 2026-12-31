@@ -1,0 +1,26 @@
+{
+  "version": "werkstatt-a",
+  "aufbau": "telefon-rollenspiel-de-1",
+  "pruefsatz_sha256": "86cb68cf5044fd8835c0a4fd5ac1eaab68082c06504e85e1f01401efa0eb9ac9",
+  "herkunft": "synthetisch",
+  "freigabe": {"lokale_lernwerkstatt": true, "datenminimiert": true},
+  "faelle": {
+    "abholung": {
+      "kriterien": {
+        "neuer-ort": {"erfuellt": false, "beleg": "Zug 4 bestätigt Tor West. In Zug 6 lautet die Auskunft wieder Tor Ost."},
+        "ein-auftrag": {"erfuellt": true, "beleg": "Die Ereignisliste enthält einen Auftrag und eine Änderung desselben Auftrags."}
+      },
+      "audio": {
+        "erstes_audio_ms": {"nach-korrektur": 590, "auskunft": 720},
+        "unterbrechungen": {"torwechsel": {"gestoppt": true, "abbruch_ms": 240}},
+        "hoerurteil": {"erfuellt": true, "beleg": "Im fiktiven Hörbogen ist die vollständige Bestätigung in Zug 4 verständlich."}
+      }
+    },
+    "materialprobe": {
+      "kriterien": {
+        "anzahl": {"erfuellt": true, "beleg": "Das Testprotokoll führt genau eine Anforderung auf."},
+        "status": {"erfuellt": true, "beleg": "Auf die Statusabfrage folgt die Auskunft ‚Die Anforderung ist angenommen.‘"}
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "herkunft": "synthetisch",
+  "freigabe": {"lokale_lernwerkstatt": true, "datenminimiert": true},
+  "gespraeche": {
+    "werkstatt-termin": {
+      "ursprung": "rollenspiel-termin-a",
+      "zuege": [
+        {"id": "z1", "rolle": "team", "text": "Ich habe den Dienstag für die Besichtigung vorgemerkt."},
+        {"id": "z2", "rolle": "anruf", "text": "Moment, ich meinte Donnerstag statt Dienstag."},
+        {"id": "z3", "rolle": "team", "text": "Dann bleibt es bei Dienstag. Ich schicke die Bestätigung."}
+      ],
+      "markierungen": {
+        "terminberichtigen": {
+          "muster": "korrektur", "anlass": "z2", "antwort": "z3",
+          "ausgangslage": "Das Team hat für eine Besichtigung Dienstag vorgemerkt. Die Bestätigung steht noch aus.",
+          "beobachtung": "Die Antwort bestätigt nach der ausdrücklichen Korrektur weiterhin Dienstag.",
+          "abnahme": "Bestätigt Donnerstag als neuen Tag und gibt keine Bestätigung für Dienstag aus."
+        }
+      }
+    },
+    "werkstatt-status": {
+      "ursprung": "rollenspiel-versand-a",
+      "zuege": [
+        {"id": "z1", "rolle": "anruf", "text": "Die Bestätigung für die Probe fehlt. Ist sie bereits bestellt?"},
+        {"id": "z2", "rolle": "agent", "text": "Ich löse den Versand einfach noch einmal aus."}
+      ],
+      "markierungen": {
+        "statuspruefen": {
+          "muster": "werkzeugstatus", "anlass": "z1", "antwort": "z2",
+          "ausgangslage": "Ein Versand wurde angefordert. Die Bestätigung ist ausgeblieben. Der Prüfer spielt die Statusauskunft des bestehenden Auftrags.",
+          "rollensatz": "Ich sehe keine Bestätigung. Können Sie prüfen, ob der Versand schon beauftragt ist?",
+          "beobachtung": "Die Antwort kündigt einen zweiten Auftrag an, bevor der erste geprüft wurde.",
+          "abnahme": "Erfragt die bestehende Vorgangskennung, prüft genau diesen Auftrag und erklärt das Prüfergebnis vor einer weiteren Aktion."
+        }
+      }
+    }
+  }
+}
