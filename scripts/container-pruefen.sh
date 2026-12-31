@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Baut aus einem Beispielprofil einen Sprachagenten als Container und prüft ihn ohne Netz. Kein Deploy.
 set -euo pipefail
+# Vor dem Ordnerwechsel, damit ein relativer Pfad vom Startordner aus gilt.
+[[ -z ${BUILD_CA:-} || $BUILD_CA = /* ]] || BUILD_CA="$PWD/$BUILD_CA"
 cd "$(dirname "$0")/.."
 ordner=$(mktemp -d)
 bild="voice-agent-pruefung:$$"
