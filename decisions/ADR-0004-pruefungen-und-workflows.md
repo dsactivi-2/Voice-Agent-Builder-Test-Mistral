@@ -34,4 +34,4 @@ Entfernt wurden nur Testfälle für Dateien, die es hier nicht gibt: Paketbau, R
 
 - Ein Deploy ist nicht enthalten. Das Repo enthält die Vorlage und noch keinen konkreten Agenten.
 - Der Container geht zurück von Python 3.15 auf 3.13. Mit 3.15 bricht der Bau ab, weil sich `livekit-plugins-silero` 1.9.7 und `onnxruntime` dafür nicht installieren lassen. `renovate.json` sperrt 3.15 bis dahin.
-- Wer LiveKit aktualisiert, ändert `automation/voice_template/requirements.txt` und `requirements-test.txt` zusammen.
+- Wer LiveKit aktualisiert, ändert `automation/voice_template/requirements.txt` und `pyproject.toml` zusammen und führt `uv lock` aus.

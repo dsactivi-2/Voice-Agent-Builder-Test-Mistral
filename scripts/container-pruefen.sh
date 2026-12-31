@@ -7,7 +7,10 @@ bild="voice-agent-pruefung:$$"
 trap 'rm -rf -- "$ordner"; docker image rm --force "$bild" >/dev/null 2>&1 || true' EXIT
 
 echo "Beispielprodukt" > "$ordner/wissen.txt"
-wizard=(uv run --no-project --with-requirements requirements-test.txt python -B automation/agent_wizard.py)
+wizard=(uv run --frozen python -B automation/agent_wizard.py)
+# Das mitgelieferte Hormon-Paket steht nicht in uv.lock, siehe tests/conftest.py.
+uv run --frozen python -m zipfile -e automation/voice_template/voice_hormones-*.whl "$ordner/hormone"
+export PYTHONPATH="$ordner/hormone"
 export DS_WIZARD_LOG_DIR="$ordner/log"
 "${wizard[@]}" new --id probe --root "$ordner/voice" --gespraechsrolle support --name Lina --persona Beratung \
   --address du --style freundlich --product Beispiel --goal Beratung --knowledge "$ordner/wissen.txt" \
