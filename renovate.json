@@ -2,5 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "livekit-plugins-silero 1.9.7 und onnxruntime lassen sich unter Python 3.15 nicht installieren. Regel entfernen, sobald der Container-Bau damit klappt.",
+      "matchPackageNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.15"
+    }
   ]
 }

@@ -1,4 +1,4 @@
-FROM python:3.15-slim-bookworm
+FROM python:3.13-slim-bookworm
 WORKDIR /app
 RUN useradd --create-home --uid 10001 worker
 COPY requirements.txt .

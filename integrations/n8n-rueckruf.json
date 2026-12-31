@@ -22,7 +22,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "INSERT INTO voice_callback.requests (tenant_id, call_id, lead_id, request_id)\nSELECT d.tenant_id, d.call_id, d.lead_id, $5\nFROM voice_callback.call_leads AS d\nWHERE $1 = 'request' AND d.tenant_id = $2 AND d.call_id = $3 AND d.lead_id = $4\n  AND d.tenant_id = current_setting('session_authorization')\n  AND regexp_like($5, '^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')\nON CONFLICT DO NOTHING\nRETURNING request_id",
+        "query": "INSERT INTO voice_callback.requests (tenant_id, call_id, lead_id, request_id)\nSELECT d.tenant_id, d.call_id, d.lead_id, $5\nFROM voice_callback.call_leads AS d\nWHERE $1 = 'request' AND d.tenant_id = $2 AND d.call_id = $3 AND d.lead_id = $4\n  AND d.tenant_id = current_setting('session_authorization')\n  AND regexp_like($5, '^[0-9a-f]{8}-[0-9a-f]{4}-[45][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')\nON CONFLICT DO NOTHING\nRETURNING request_id",
         "options": {
           "queryReplacement": "={{ [ $('Eingang').first().json.body?.operation, $('Eingang').first().json.body?.tenant_id, $('Eingang').first().json.body?.call_id, $('Eingang').first().json.body?.lead_id, $('Eingang').first().json.headers?.['idempotency-key'] ].map(value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : '.') }}"
         }
@@ -40,7 +40,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "WITH input AS (\n  SELECT CASE WHEN regexp_like($5, '^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$') THEN $5 ELSE NULL END AS request_id\n)\nSELECT\n  CASE\n    WHEN $1 NOT IN ('status', 'request') OR input.request_id IS NULL OR d.call_id IS NULL THEN 'rejected'\n    WHEN r.request_id = input.request_id AND r.lead_id = d.lead_id THEN 'recorded'\n    WHEN r.request_id IS NULL AND $1 = 'status' THEN 'absent'\n    ELSE 'rejected'\n  END AS status,\n  input.request_id\nFROM input\nLEFT JOIN voice_callback.call_leads AS d\n  ON d.tenant_id = $2 AND d.call_id = $3 AND d.lead_id = $4\n  AND d.tenant_id = current_setting('session_authorization')\nLEFT JOIN voice_callback.requests AS r\n  ON r.tenant_id = d.tenant_id AND r.call_id = d.call_id",
+        "query": "WITH input AS (\n  SELECT CASE WHEN regexp_like($5, '^[0-9a-f]{8}-[0-9a-f]{4}-[45][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$') THEN $5 ELSE NULL END AS request_id\n)\nSELECT\n  CASE\n    WHEN $1 NOT IN ('status', 'request') OR input.request_id IS NULL OR d.call_id IS NULL THEN 'rejected'\n    WHEN r.request_id = input.request_id AND r.lead_id = d.lead_id THEN 'recorded'\n    WHEN r.request_id IS NULL AND $1 = 'status' THEN 'absent'\n    ELSE 'rejected'\n  END AS status,\n  input.request_id\nFROM input\nLEFT JOIN voice_callback.call_leads AS d\n  ON d.tenant_id = $2 AND d.call_id = $3 AND d.lead_id = $4\n  AND d.tenant_id = current_setting('session_authorization')\nLEFT JOIN voice_callback.requests AS r\n  ON r.tenant_id = d.tenant_id AND r.call_id = d.call_id",
         "options": {
           "queryReplacement": "={{ [ $('Eingang').first().json.body?.operation, $('Eingang').first().json.body?.tenant_id, $('Eingang').first().json.body?.call_id, $('Eingang').first().json.body?.lead_id, $('Eingang').first().json.headers?.['idempotency-key'] ].map(value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : '.') }}"
         }

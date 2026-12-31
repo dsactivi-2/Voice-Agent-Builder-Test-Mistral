@@ -1,6 +1,6 @@
 {
   "name": "ds-agent-builder",
-  "version": "1.3.0",
+  "version": "1.3.5",
   "description": "Plane und teste modulare Sprachagenten. Prüfe Moduländerungen und MCP-Konfigurationen, vergleiche Gesprächskosten und trainiere mit Transkriptausschnitten.",
   "skills": "./.agents/skills/",
   "interface": {

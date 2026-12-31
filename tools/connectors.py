@@ -71,7 +71,7 @@ def read(service):
 
 
 def main():
-    enabled = json.loads(Path(__file__).with_name("profile.json").read_text())["connectors"]
+    enabled = json.loads(Path(__file__).with_name("profile.json").read_text(encoding="utf-8"))["connectors"]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["check", "read"])
     parser.add_argument("service", nargs="?", choices=enabled)

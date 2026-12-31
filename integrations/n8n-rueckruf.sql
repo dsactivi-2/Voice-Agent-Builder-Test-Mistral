@@ -16,14 +16,16 @@ CREATE TABLE requests (
     tenant_id text NOT NULL,
     call_id text NOT NULL,
     lead_id text NOT NULL,
-    request_id text NOT NULL UNIQUE CHECK (regexp_like(request_id, '^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')),
+    request_id text NOT NULL UNIQUE CHECK (regexp_like(request_id, '^[0-9a-f]{8}-[0-9a-f]{4}-[45][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')),
     requested_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (tenant_id, call_id),
     FOREIGN KEY (tenant_id, call_id, lead_id) REFERENCES call_leads (tenant_id, call_id, lead_id)
 );
 
 ALTER TABLE call_leads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE call_leads FORCE ROW LEVEL SECURITY;
 ALTER TABLE requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE requests FORCE ROW LEVEL SECURITY;
 
 CREATE POLICY assigned_leads ON call_leads FOR SELECT USING (tenant_id = session_user::text);
 CREATE POLICY assigned_requests ON requests FOR SELECT USING (tenant_id = session_user::text);

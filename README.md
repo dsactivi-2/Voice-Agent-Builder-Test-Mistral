@@ -1,4 +1,4 @@
-# Codex Voice Agent Builder · 1.3.0
+# Codex Voice Agent Builder · 1.3.5
 
 Öffne dieses Profil, wenn du einen Sprachagenten planen, eine Vorlage umbauen oder Gesprächsqualität vergleichen möchtest. Codex übernimmt die Rolle des Builders. Der Ordner enthält seine Instruktionen, neun Skills, ausführbare Werkzeuge, die modularen Vorlagen und eine lokale React-Ansicht.
 
@@ -16,6 +16,22 @@ Bei der ersten Anmeldung führe `codex login` aus. Wenn Codex nach dem Projektve
 > Nutze den Skill agent-builder. Führe mit mir das Bauinterview für eine Hotelrezeption. Frag, was beim Unterbrechen passieren soll und wie wir freie Zimmer prüfen würden. Zeige mir am Ende den Bauplan. Heute möchte ich nur den Builder testen.
 
 Der erste Befehl prüft die mitgelieferten Dateien und einen echten Aufruf des lokalen Planers. Der zweite öffnet Codex im Profilordner, auch wenn du das Skript von einem anderen Arbeitsordner aufrufst. Die Datei `AGENTS.md` bestimmt seine Rolle. Unter `.agents/skills/` liegen seine neun Fähigkeiten. Beende die Sitzung mit `/exit`. Mehrere Versionen lassen sich in getrennten Ordnern behalten.
+
+### Kurzname im Mac-Terminal
+
+Wenn du den Builder unter `~/AI Agent runs/CodexAgents/` entpackt hast, trage die folgende Zeile in deine zsh-Startdatei `${ZDOTDIR:-$HOME}/.zshrc` ein. Ersetze dort einen vorhandenen Eintrag für `voice-builder`, wenn du auf diese Version umsteigen möchtest.
+
+```zsh
+alias voice-builder='bash "$HOME/AI Agent runs/CodexAgents/Codex-Voice-Agent-Builder-1.3.5/shell/voice-builder.sh" start'
+```
+
+Übernimm den Eintrag im bereits geöffneten Terminal und starte den Builder. `type voice-builder` zeigt dir zur Kontrolle den hinterlegten Befehl.
+
+```zsh
+source "${ZDOTDIR:-$HOME}/.zshrc"
+type voice-builder
+voice-builder
+```
 
 ## Wo du was findest
 
@@ -52,6 +68,8 @@ Mit `wissen-nachschlagen` verwenden das generierte Textprofil und die Sprachvorl
 
 Für die Browseransicht kannst du auch `bash shell/voice-builder.sh ansicht` ausführen und die angezeigte lokale Adresse öffnen. Unter **Prüfwerkzeuge** findest du die ausführbaren Prüfbeispiele. Weitere Ansichten zeigen **Module**, **Anbindungen** und **Prüfberichte**. Der Vergleich liest die ausgewählten Berichte im Browser. Strg+C beendet die Ansicht.
 
+Öffne unter **Prüfberichte** zwei JSON-Dateien mit jeweils höchstens 1 MiB. Wählst du während des Ladens eine andere Datei, erscheint in diesem Feld der zuletzt gewählte Bericht. Lesefehler stehen beim betroffenen Dateifeld. Jede Tabellenzeile zeigt den Pfad zu ihrem Wert. `$["a.b"].c` bezeichnet das Feld `c` unter dem Schlüssel `a.b`, während `$.a.b.c` durch drei verschachtelte Felder führt. Bei Listen steht der Index in eckigen Klammern, etwa `$.faelle[0]`. Mit **Gleiche Werte anzeigen** siehst du auch die übereinstimmenden Berichtsfelder.
+
 ## Die drei neuen Prüfungen ausprobieren
 
 Im entpackten Profil funktionieren die folgenden Befehle sofort. Für ein eigenes Projekt ersetzt du anschließend die mitgelieferten Beispieldaten durch freigegebene lokale Daten.
@@ -87,7 +105,7 @@ bash shell/voice-builder.sh training vorbereiten fixtures/gespraechstraining/spr
 
 ## Mit deinem Arbeitsprofil Codex Cloud_GH verwenden
 
-Entpacke die ZIP neben der `AGENTS.md` deines Cloud-Workspace. Im Builder-Ordner liegen seine eigene `AGENTS.md`, die Anleitung für Claude, die Entscheidung zur ECC-Auswahl und der Issue-Tracker. Dein GitHub-Arbeitsprofil kann auf `Codex-Voice-Agent-Builder-1.3.0/AGENTS.md` verweisen. So lässt sich dieselbe Profilversion auf einem weiteren Computer starten. Auf diesem Cloud-PC ist der Einstieg `/workspace/Codex-Voice-Agent-Builder-1.3.0`. Für eine frühere Version verwendest du deren eigenen Ordner.
+Entpacke die ZIP neben der `AGENTS.md` deines Cloud-Workspace. Im Builder-Ordner liegen seine eigene `AGENTS.md`, die Anleitung für Claude, die Entscheidung zur ECC-Auswahl und der Issue-Tracker. Dein GitHub-Arbeitsprofil kann auf `Codex-Voice-Agent-Builder-1.3.5/AGENTS.md` verweisen. So lässt sich dieselbe Profilversion auf einem weiteren Computer starten. Auf diesem Cloud-PC ist der Einstieg `/workspace/Codex-Voice-Agent-Builder-1.3.5`. Für eine frühere Version verwendest du deren eigenen Ordner.
 
 ## Optional als Plugin in weiteren Codex-Projekten
 
@@ -103,6 +121,6 @@ Starte anschließend eine neue Codex-Sitzung. Im Eintrag **Codex Voice Agent Bui
 
 ## Archiv neu erzeugen
 
-Für die Pflege im DS-Scripts-Checkout erzeugt `python3 scripts/package_voice_builder.py` das Archiv aus dem Git-Inventar und den dazugehörigen Dateien des Arbeitsbaums. `--check` vergleicht den Neubau byteweise mit der ausgelieferten ZIP. Neue Inhalte bekommen eine neue Version. Die Prüfsumme jeder veröffentlichten ZIP steht in `downloads/SHA256SUMS`. Zur Pflege der optionalen Browseransicht im Ordner `plugins/ds-agent-builder/oberflaeche` mit `npm ci --ignore-scripts` und `npm run build` das lokale Bundle bauen. Das fertige Paket enthält die Browseranwendung für den Offlinebetrieb.
+Für die Pflege im DS-Scripts-Checkout erzeugt `python3 scripts/package_voice_builder.py` das Archiv aus dem Git-Inventar und den dazugehörigen Dateien des Arbeitsbaums. `--check` vergleicht den Neubau byteweise mit der ausgelieferten ZIP. Neue Inhalte bekommen eine neue Version. Die Prüfsumme jeder veröffentlichten ZIP steht in `downloads/SHA256SUMS`. Zur Pflege der optionalen Browseransicht im Ordner `plugins/ds-agent-builder/oberflaeche` mit `npm ci --ignore-scripts` und `npm run build` das lokale Bundle bauen. Das fertige Paket enthält die Browseranwendung für den Offlinebetrieb. Auf Dateisystemen ohne Hardlinks schreibt der Paketbauer die ZIP zunächst vollständig in ein temporäres Verzeichnis auf demselben Laufwerk. Parallele Aufrufe erhalten denselben fertigen Versionsstand.
 
 Der Git-Katalog kopiert beim Installieren nur den Plugin-Ordner in den Codex-Cache. Dafür erzeugt derselbe Paketbefehl mit `--plugin-resources` ein eigenes Vorlagenarchiv. Die Shell öffnet über `tools/template_source.py` die passenden Dateien aus Checkout, Profil oder Plugin-Cache. Mit `--plugin-resources --check` prüft die Projektprüfung die Identität dieser Vorlagen.

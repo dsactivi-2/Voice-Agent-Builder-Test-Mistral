@@ -15,7 +15,7 @@ from voice_runtime.models import create_session
 from voice_runtime.prompts import instructions as instructions
 from voice_runtime.state import new_state
 
-profile = json.loads(Path(__file__).with_name("profile.json").read_text(encoding="utf-8"))
+profile = json.loads(Path(__file__).with_name("profile.json").read_text(encoding="utf-8-sig"))
 server = AgentServer()
 
 

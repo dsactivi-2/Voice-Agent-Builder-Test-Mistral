@@ -1,0 +1,49 @@
+name: Linux-Prüfung
+
+# Ergänzt den Pflichtcheck „Prüfungen (Mac)“ um das, was der Mac nicht prüft: Tests unter Linux und den Container-Bau.
+# Von Hand immer startbar. Bei Pull Requests läuft sie erst, wenn die Repo-Variable LINUX_PRUEFUNG auf „an“ steht.
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - automation/**
+      - integrations/**
+      - tools/**
+      - tests/**
+      - scripts/**
+      - requirements-test.txt
+      - .python-version
+      - .github/workflows/linux-pruefung.yml
+
+permissions: {}
+
+concurrency:
+  group: linux-pruefung-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Tests und Container (Linux)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (vars.LINUX_PRUEFUNG == 'an' && !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Alle Tests
+        run: bash scripts/pruefen.sh
+      - name: Container bauen und ohne Netz prüfen
+        run: bash scripts/container-pruefen.sh
