@@ -131,8 +131,9 @@ def prepare_transcript(args):
             continue
         for caller in pending:
             pair_id = f"{caller['id']}-{turn['id']}"
+            hint_text = " ".join(caller["text"].split())
             hints = {name: question for name, (signal, question) in REVIEW_QUESTIONS.items()
-                     if re.search(signal, caller["text"], flags=re.IGNORECASE)}
+                     if re.search(signal, hint_text, flags=re.IGNORECASE)}
             proposals[pair_id] = {"anlass": caller["id"], "antwort": turn["id"],
                                   "musterfragen": hints, "fachfrage": "Was war das Anliegen, was tut die Antwort und woran erkennt ihr einen gelungenen Verlauf?"}
         pending.clear()

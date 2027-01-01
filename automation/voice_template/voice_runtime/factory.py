@@ -14,9 +14,10 @@ def make_agent(profile, state=None, *, dispatch_metadata=None):
     tools = runtime_tools(profile, dispatch_metadata)
     kit = state.hormones
     if kit is not None:
-        prompt = kit.voice_instructions(prompt)
-        tools = [*kit.tools, *tools]
-    agent = Agent(instructions=prompt, tools=tools)
-    if kit is not None:
-        kit.bind(agent)
-    return agent
+        try:
+            candidate = Agent(instructions=kit.voice_instructions(prompt), tools=[*kit.tools, *tools])
+            kit.bind(candidate)
+            return candidate
+        except Exception as error:
+            state.disable_hormones("Einrichten des Agenten", error)
+    return Agent(instructions=prompt, tools=tools)

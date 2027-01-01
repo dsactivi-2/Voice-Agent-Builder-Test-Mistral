@@ -1,0 +1,10 @@
+{
+  "name": "voice-agent-builder-tests",
+  "private": true,
+  "scripts": {
+    "test": "node --test test_voice_callback_upgrade.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}

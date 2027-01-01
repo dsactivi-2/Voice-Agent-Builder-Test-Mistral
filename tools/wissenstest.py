@@ -66,14 +66,16 @@ def retrieve(case, documents, method):
     rows = [row for row in documents if row["aktiv"] and row["mandant"] == tenant]
     evidence = []
     if "Vertretung" in query:
-        path = ["Leitung", "Vertretung"] if method == "graph" else ["Vertretung"]
+        path = ["Leitung", "Vertretung"]
     else:
         path = ["Öffnung"]
     for relation in path:
         if method == "graph":
             candidates = rows
         else:
-            candidates = sorted(rows, key=lambda row: score(query, " ".join(
+            # Each lookup uses the entity discovered at the previous hop.
+            lookup = f"{entity} {relation}"
+            candidates = sorted(rows, key=lambda row: score(lookup, " ".join(
                 (row["subjekt"], row["relation"], row["wert"])), method), reverse=True)[:5]
         hits = [row for row in candidates if row["subjekt"] == entity and row["relation"] == relation]
         if len({row["wert"] for row in hits}) != 1:

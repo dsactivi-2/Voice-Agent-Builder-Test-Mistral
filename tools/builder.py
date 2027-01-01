@@ -4,6 +4,8 @@ import ast
 import difflib
 import hashlib
 import json
+import os
+import tokenize
 from pathlib import Path
 import subprocess
 import sys
@@ -11,9 +13,10 @@ import tempfile
 from zipfile import BadZipFile
 
 from connectors import CATALOG, LIVEKIT_REQUIREMENT
+from modulpruefung import module_name
 from template_source import automation_directory
 
-ROLES = json.loads((Path(__file__).resolve().parents[1] / "knowledge/rollen.json").read_text())
+ROLES = json.loads((Path(__file__).resolve().parents[1] / "knowledge/rollen.json").read_text(encoding="utf-8"))
 
 
 def build(args):
@@ -46,7 +49,7 @@ def build(args):
         enabled = sorted(set(args.connector))
         profile["connectors"] = enabled
         files["profile.json"] = json.dumps(profile, ensure_ascii=False, indent=2)
-        files["connectors.py"] = Path(__file__).with_name("connectors.py").read_text()
+        files["connectors.py"] = Path(__file__).with_name("connectors.py").read_text(encoding="utf-8")
         files["AGENTS.md"] += (
             "\nFür die ausgewählten Lesezugriffe nutze python3 connectors.py check und "
             "python3 connectors.py read DIENST im Profilordner. Verfügbare Dienste: "
@@ -81,7 +84,8 @@ def build(args):
 def inspect_dinko(repo):
     root = Path(subprocess.check_output(
         ["git", "-C", repo, "rev-parse", "--show-toplevel"], text=True).strip())
-    files = subprocess.check_output(["git", "-C", root, "ls-files", "-z"]).decode().split("\0")
+    files = os.fsdecode(subprocess.check_output(["git", "-C", root, "ls-files", "-z"])).split("\0")
+    local_modules = {module_name(Path(name)) for name in files if name.endswith(".py")}
     entries = sorted(name for name in files if name.startswith("dinko_") and name.endswith("_livekit.py"))
     if not entries:
         raise ValueError("Kein versionierter Dinko-LiveKit-Einstieg gefunden.")
@@ -91,13 +95,47 @@ def inspect_dinko(repo):
         source = root / name
         if source.is_symlink():
             raise ValueError(f"Kein regulärer Einstieg: {name}")
-        tree = ast.parse(source.read_text(), filename=name)
-        imports = [n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module]
+        with tokenize.open(source) as entry:
+            tree = ast.parse(entry.read(), filename=name)
+        imports = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imports.update(item.name for item in node.names)
+            elif isinstance(node, ast.ImportFrom) and not node.level and node.module:
+                imports.add(node.module)
+                imports.update(f"{node.module}.{item.name}" for item in node.names)
         report["working_tree_entries"][name] = {
-            "local_imports": sorted({mod for mod in imports if mod.startswith("dinko")}),
+            "local_imports": sorted(imports & local_modules),
             "functions": [n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))],
         }
     print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+def connector_interpreter(env):
+    marker = env / ".ds-connector-venv"
+    identifier = "ds-agent-builder connector environment v1\n"
+    try:
+        env.mkdir(parents=True)
+    except FileExistsError:
+        pass
+    else:
+        marker.write_text(identifier, encoding="utf-8")
+    managed = marker.is_file() and not marker.is_symlink() and marker.read_text(encoding="utf-8") == identifier
+    python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    if managed and (not (env / "pyvenv.cfg").is_file() or not python.is_file()):
+        subprocess.run([sys.executable, "-m", "venv", str(env)], check=True)
+    if not (env / "pyvenv.cfg").is_file() or not python.is_file():
+        raise ValueError("Der gewählte Pfad enthält keine vollständige Python-Umgebung. Wähle einen neuen Ordner.")
+    pkg, version = LIVEKIT_REQUIREMENT.split("==", 1)
+    check = ("from importlib.metadata import version, PackageNotFoundError\n"
+             "import sys\ntry: installed = version(sys.argv[1])\nexcept PackageNotFoundError: installed = None\n"
+             "sys.exit(installed != sys.argv[2])")
+    if subprocess.run([python, "-I", "-c", check, pkg, version], check=False).returncode:
+        if not managed:
+            raise ValueError(f"Für {LIVEKIT_REQUIREMENT} einen neuen Ordner mit --venv wählen. "
+                             "Diese vorhandene Umgebung wird nur mit bereits passender SDK-Version verwendet.")
+        subprocess.run([python, "-m", "pip", "install", LIVEKIT_REQUIREMENT], check=True)
+    return str(python)
 
 
 def main():
@@ -138,12 +176,7 @@ def main():
             env = args.venv.resolve()
             if env == root or env.is_relative_to(root):
                 raise ValueError("Die virtuelle Umgebung muss außerhalb des versionierten Profils liegen.")
-            if not env.exists():
-                subprocess.run([python, "-m", "venv", str(env)], check=True)
-            if not (env / "pyvenv.cfg").is_file():
-                raise ValueError("Der gewählte Ordner ist keine virtuelle Python-Umgebung.")
-            python = str(env / "bin/python")
-            subprocess.run([python, "-m", "pip", "install", LIVEKIT_REQUIREMENT], check=True)
+            python = connector_interpreter(env)
         print(f"Connector-Laufzeit: {python}", flush=True)
         subprocess.run([python, str(runner), "check"], check=True)
     elif args.command == "connectors":
@@ -160,8 +193,9 @@ def main():
                         for p in base.rglob("*") if p.is_file()})
         for name in names:
             a, b = args.old / name, args.new / name
-            lines = [p.read_text().splitlines() if p.exists() else [] for p in (a, b)]
-            print("\n".join(difflib.unified_diff(*lines, fromfile=str(a), tofile=str(b), lineterm="")), end="\n")
+            lines = [p.read_text(encoding="utf-8").splitlines() if p.exists() else [] for p in (a, b)]
+            for line in difflib.unified_diff(*lines, fromfile=str(a), tofile=str(b), lineterm=""):
+                print(line)
 
 
 if __name__ == "__main__":

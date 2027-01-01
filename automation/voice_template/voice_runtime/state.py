@@ -1,5 +1,6 @@
 """Gesprächszustand mit einem eigenen optionalen Hormon-Controller pro Anruf."""
 
+import logging
 import tomllib
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
@@ -31,7 +32,10 @@ def hormone_profile(profile):
     raw = profile.get("hormonprofil_toml")
     if not isinstance(raw, str) or not raw.strip():
         raise ValueError("Für individuell fehlt die bestätigte TOML-Profildatei.")
-    selected = HormoneProfile.from_dict(tomllib.loads(raw))
+    try:
+        selected = HormoneProfile.from_dict(tomllib.loads(raw))
+    except (ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError) as exc:
+        raise ValueError("Individuelles TOML-Hormonprofil ungültig.") from exc
     if selected.language != language_code(profile):
         raise ValueError("Die Sprache des individuellen Hormonprofils muss zur Gesprächssprache passen.")
     return selected
@@ -41,11 +45,20 @@ def hormone_profile(profile):
 class CallState:
     hormones: "HormoneKit | None" = None
 
+    def disable_hormones(self, step, error):
+        self.hormones = None
+        logging.getLogger(__name__).warning(
+            "Gesprächsrolle konnte beim %s nicht aktiviert werden (%s). Anruf startet ohne Hormonprofil.",
+            step, type(error).__name__)
+
 
 def new_state(profile):
-    selected = hormone_profile(profile)
-    if selected is None:
-        return CallState()
-    from voice_hormones import install
-
-    return CallState(hormones=install(selected, model="pipeline"))
+    state = CallState()
+    try:
+        selected = hormone_profile(profile)
+        if selected is not None:
+            from voice_hormones import install
+            state.hormones = install(selected, model="pipeline")
+    except Exception as error:
+        state.disable_hormones("Laden", error)
+    return state

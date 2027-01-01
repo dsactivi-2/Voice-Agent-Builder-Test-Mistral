@@ -214,13 +214,20 @@ def report(root, module, bundled):
     if module not in paths:
         raise ValueError(f"Modul fehlt im untersuchten Quellbaum: {module}")
     graph = ImportGraph(paths)
+    read_errors = []
     for path in paths:
-        graph.read_module(root, path)
+        try:
+            graph.read_module(root, path)
+        except (ValueError, OSError, RecursionError) as error:
+            if path == module:
+                raise ValueError(f"Zielmodul ist nicht lesbar: {error}") from error
+            read_errors.append({"datei": path.as_posix(), "grund": str(error)})
     result = graph.impact(module.as_posix())
     affected = {result["modul"], *result["direkt"], *result["indirekt"]}
     return {
         "quelle": "Mitgelieferte Sprachvorlage" if bundled else str(root),
         **result,
+        "alle_dateien_gelesen": not read_errors, "lesefehler": read_errors,
         "pruefort": "DS-Scripts-Checkout derselben Version" if bundled else str(root),
         "pruefungen": planned_checks(affected, root, graph.tests, bundled),
     }

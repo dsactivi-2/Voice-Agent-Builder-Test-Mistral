@@ -1,9 +1,9 @@
 {
   "name": "ds-voice-builder-inspector",
-  "version": "1.3.0",
+  "version": "1.3.5",
   "private": true,
   "scripts": {
-    "build": "esbuild app.jsx --bundle --minify --legal-comments=eof --define:process.env.NODE_ENV=\u0027\u0022production\u0022\u0027 --outfile=ansicht.js"
+    "build": "esbuild app.jsx --bundle --minify --legal-comments=eof --outfile=ansicht.js"
   },
   "dependencies": {
     "react": "19.3.1",

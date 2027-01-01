@@ -27,3 +27,7 @@ Im entpackten Profil liegen die Werkzeuge unter `tools/`, die Skills unter `.age
 - `bash shell/voice-builder.sh hilfe` zeigt alle Shell-Befehle. Im Paket führt die README durch den Selbsttest und den lokalen Start. Wissen zum Gedächtnis steht in `knowledge/memory.md`. Beim späteren Bau nutzt du die zum Profil passende Anleitung.
 
 SDK-Dokumentation, Entwicklungs-Skills, ECC und Betriebswerkzeuge bleiben im Builder. In eine spätere Sprachlaufzeit gehören nur ausdrücklich vereinbarte Gesprächsmodule und dafür freigegebene Werkzeuge. Unterscheide installierte Adapter, erfolgreich getestete Verbindungen und bloß geplante Integrationen.
+
+## Vor jedem Pull Request
+
+Führe `bash scripts/pruefen.sh` aus und nenne das Ergebnis im Pull Request. Benötigt werden uv und Node. Bei Änderungen am Container zusätzlich `bash scripts/container-pruefen.sh` mit Docker. Ein behobener Fehler bekommt einen Test, der vorher fehlschlägt. Schwäche oder überspringe keinen Test, um ein grünes Ergebnis zu bekommen. Warum es genau diese Prüfungen gibt, steht in [ADR-0004](decisions/ADR-0004-pruefungen-und-workflows.md).
