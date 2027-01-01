@@ -1,6 +1,5 @@
 import json
 import os
-import pty
 import shutil
 import subprocess
 import sys
@@ -188,15 +187,13 @@ class Wizards(unittest.TestCase):
             args = [sys.executable, agent_wizard.__file__, "new", "--id", "probe", "--root", tmp,
                     "--gespraechsrolle", "individuell", "--language", "de", "--no-tools"]
             env = dict(os.environ, DS_WIZARD_LOG_DIR=tmp)
-            master, slave = pty.openpty()
-            try:
-                os.write(master, b"\n")
-                blank = subprocess.run(args, stdin=slave, env=env, capture_output=True, text=True, timeout=10)
-            finally:
-                os.close(master)
-                os.close(slave)
-            self.assertNotEqual(blank.returncode, 0)
-            self.assertIn("Eingabe fehlt: Pfad", blank.stderr)
+            # Ohne echtes Terminal, weil abgeschottete Prüfungen keines öffnen dürfen.
+            with patch.object(sys, "argv", args[1:]), patch.object(sys, "stdin") as stdin, \
+                    patch("builtins.input", return_value="") as eingabe:
+                stdin.isatty.return_value = True
+                with self.assertRaisesRegex(ValueError, "Eingabe fehlt: Pfad"):
+                    main()
+            eingabe.assert_called_once()
             directory = subprocess.run([*args, "--hormonprofil", tmp], env=env, capture_output=True, text=True)
             self.assertNotEqual(directory.returncode, 0)
             self.assertIn("TOML-Datei", directory.stderr)
